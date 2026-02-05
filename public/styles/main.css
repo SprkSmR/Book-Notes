@@ -30,7 +30,7 @@ body{
     grid-area: header;
 }
 
-.about-content, .index-content, .view-content, .browse-content, .create-content, .error-content {
+.index-content, .notes-content, .error-content {
     background-color: #FFCC80;
     grid-area: content;
 }

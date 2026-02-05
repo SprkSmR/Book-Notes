@@ -22,6 +22,10 @@ FROM book b
 JOIN author a ON a.id = b.author_id
 JOIN rating r ON r.book_id = b.id;`;
 
+const GET_NOTES_QUERY = 
+`SELECT * FROM note
+WHERE book_id = $1;`;
+
 const PATCH_BOOK_COVER = 
 `UPDATE book
 SET cover = $1
@@ -61,7 +65,6 @@ app.get("/{:paging}", async (req, res) => {
                         book.cover = await getCover(book.isbn);
                     }
                 });
-                console.log(bookList);
             } catch(error) {
                 currentError = 
                 `Unable to load books covers! detail: 
@@ -73,6 +76,20 @@ app.get("/{:paging}", async (req, res) => {
         if (!currentError) {
             currentError = 
             `Unable to load books! detail: 
+            ${error}`;
+        }
+        res.render("error.ejs", {error: currentError});
+    }
+});
+
+app.get("/notes/:id", async (req, res) => {
+    try {
+        const result = await pool.query(GET_NOTES_QUERY, [req.params.id]);
+        res.render("notes.ejs", {notes: result.rows});
+    } catch (error) {
+        if (!currentError) {
+            currentError = 
+            `Unable to load note! detail: 
             ${error}`;
         }
         res.render("error.ejs", {error: currentError});

@@ -1,18 +1,17 @@
 <%- include("partials/header.ejs") %>
-<div class="browse-content">
-        <div class="view-post-body">
+<div class="index-content">
+        <div class="view-book-list">
             <% if (bookList.length == 0) { %>
                 <h2>No books have been reviewed</h2>
             <% } else{  %>
                 <% for( let i = 0 + (3*paging); i < bookList.length && i < (3+3*paging); i++ ) { %>
-                    <div class="view-post-preview">
+                    <div class="view-book-post">
                         <h3><%= bookList[i].title%></h3>
-                        <%= `BOOK COVER ${bookList[i].cover}` %>
                         <img src="/images/<%= bookList[i].cover %>"> 
                         <%= bookList[i].release %> - <%= bookList[i].author %>
                         <p><%= bookList[i].comment %></p>
                         <%= bookList[i].isbn %> - <%= bookList[i].pages %> pages
-                        <a href="/notes/<%= i%>" >Read my notes!</a>
+                        <a href="/notes/<%= bookList[i].id %>" >Read my notes!</a>
                     </div>
                     <br/>
                 <% } %>
@@ -22,13 +21,17 @@
         <div class="browse-controllers">
             <% if (paging > 0) { %>
                 <a href="/<%= Number(paging) - Number(1) %>">
-                    <button><--</button>
+                    <button class="btn">
+                        <span class="btn-icon"><svg width="16" height="16" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </button>
                 </a>
             <% } %>
 
             <% if ((bookList.length - (3+3*paging)) > 0) { %>
                 <a href="/<%= Number(paging) + Number(1) %>">
-                    <button>--></button>
+                    <button class="btn">
+                        <span class="btn-icon"><svg width="16" height="16" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg></span>
+                    </button>
                 </a>
             <% } %>
         </div>
