@@ -8,13 +8,19 @@
             </a>
         </div>
         <div class="notes-board">
-            <% for( let i = 0; i < notes.length; i++ ) { %>
-                <div class="view-note-body">
-                    <p class="note-body"><%= notes[i].content %></p>
-                    <br/>
-                    <p class="note-time"><%= notes[i].date %></p>
+            <% if (notes.length <= 0) { %>
+                <div class="no-notes-notice">
+                    <p>No notes available for this book.</p>
                 </div>
-            <% } %>
+            <% } else {%>
+                <% for( let i = 0; i < notes.length; i++ ) { %>
+                    <div class="view-note-body">
+                        <p class="note-body"><%= notes[i].content %></p>
+                        <br/>
+                        <p class="note-time"><%= notes[i].date %></p>
+                    </div>
+                <% } %>
+            <% }%>
         </div>
     </div>
 <%- include("partials/footer.ejs") %>

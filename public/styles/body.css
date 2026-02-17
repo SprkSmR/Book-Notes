@@ -29,6 +29,10 @@
     align-self: flex-end;
 }
 
+.admin-add-book{
+    align-self: center;
+}
+
 .browse-controllers{
     grid-area: controller;
     display: flex;
@@ -88,11 +92,85 @@
     -moz-box-shadow: 7px 10px 5px 0px rgba(0,0,0,0.3);
 }
 
+.no-notes-notice {
+    width: 90%;
+    height: 90%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background-color: #d2691e8a;
+    padding: 1rem;
+    border-radius: 2vh;
+}
+
 .note-time {
     align-self: end;
 }
 
 /* END notes page CSS rules */
+
+/* BEGIN post page CSS rules */
+.create-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 0.5fr repeat(7, 1fr) 0.5fr;
+    grid-template-areas:
+    'heading heading'
+    'title title'
+    'author date'
+    'isbn pages'
+    'rating rating'
+    'opinion opinion'
+    'opinion opinion'
+    'opinion opinion'
+    'submit submit';
+}
+
+.create-content > div {
+    padding: 1rem 3rem 1rem;
+    display: flex;
+}
+
+.create-heading {
+    grid-area: heading;
+    justify-content: center;
+}
+
+.create-title {
+    grid-area: title;
+}
+
+.create-date {
+    grid-area: date;
+}
+
+.create-author {
+    grid-area: author;
+}
+
+.create-isbn {
+    grid-area: isbn;
+}
+
+.create-pages {
+    grid-area: pages;
+}
+
+.create-rating {
+    grid-area: rating;
+}
+
+.create-opinion {
+    grid-area: opinion;
+}
+
+.create-submit {
+    grid-area: submit;
+    justify-content: center;
+}
+
+/* END post page CSS rules */
 
 /* BEGIN commons CSS rules */
 .view-book-post {
@@ -108,6 +186,40 @@
 .view-book-post p {
     color: #3E2723;
     font-weight: bold;
+}
+
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-direction: column-reverse;
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  color: #ffffff;
+  background: #FFA726;
+  border-radius: 6px;
+  border: none;
+  min-width: 100vh;
+  min-height: 140px;
+}
+
+.btn-add-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-add-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: #ffffff;
 }
 
 .btn {

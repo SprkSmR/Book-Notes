@@ -1,0 +1,86 @@
+<%- include("partials/header.ejs") %>
+    <div class="create-content">
+        <div class="create-heading"> 
+            <h3> Submit a new opinion for a book! </h3>
+        </div>
+        <form id="bookForm" action="/book" enctype="application/x-www-form-urlencoded" method="post" style="display: none;"></form>
+
+        <div class="create-title">
+            <label for="bookTitle" form="bookForm">Book title: </label><br/>
+            <input type="text" id="bookTitle" name="bookTitle" form="bookForm" placeholder="Write your title here!" required><br/>
+        </div>
+
+        <div class="create-author">
+            <label for="bookAuthor" form="bookForm">Choose an author</label><br/>
+            <select name="bookAuthor" id="bookAuthor" form="bookForm" required>
+                <option value="none" selected disabled hidden>Select an author</option>
+                <% for( let i = 0; i < authors.length; i++ ) { %>
+                    <option value="<%= authors[i].id %>"><%= authors[i].name %></option>
+                <% } %>
+                <option id="newAuthorOption" value="new">Add an author (+)</option>
+            </select><br/>
+            <div id="create-author-new" style="display:none;">
+                <form action="/author" action enctype="application/x-www-form-urlencoded" method="post">
+                    <label for="authorName">Author name: </label><br/>
+                    <input type="text" id="authorName" name="authorName" placeholder="Write your author name here" required><br/>
+                    <label for="authorLastName">Author last name: </label><br/>
+                    <input type="text" id="authorLastName" name="authorLastName" placeholder="Write your author last name here" required><br/>
+                    <input type="submit" value="Create author">
+                    <button onclick="disableEditing()">Cancel</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="create-date">
+            <label for="bookDate" form="bookForm">Select the book publish date: </label>
+            <input type="date" id="bookDate" name="bookDate" form="bookForm">
+        </div>
+
+        <div class="create-isbn">
+            <label for="bookIsbn" form="bookForm">Enter the book unique ISBN: </label>
+            <input type="text" id="bookIsbn" name="bookIsbn" form="bookForm">
+        </div>
+
+        <div class="create-pages">
+            <label for="bookPages" form="bookForm">Enter the book number of pages: </label>
+            <input type="number" id="bookPages" name="bookPages" form="bookForm">
+        </div>
+
+        <div class="create-rating">
+            <label for="bookRating" form="bookForm">Enter your rating for this book: </label>
+            <input type="range" id="bookRating" name="bookRating" min="1" max="10" form="bookForm">
+        </div>
+
+        <div class="create-opinion">
+            <label for="postOpinion" form="bookForm">Add your opinion: </label><br/>
+            <textarea id="postOpinion" name="postOpinion" required rows="4" cols="50" form="bookForm">
+            Write your opinion here!
+            </textarea><br/>
+        </div>
+
+        <div class="create-submit">
+            <input type="submit" value="Post" form="bookForm">
+        </div>
+    </div>
+
+    <script>
+        var editCheck = false;
+        const authSelector = document.getElementById("bookAuthor");
+        authSelector.addEventListener("change", function(){
+            if (authSelector.value == "new") {
+                document.getElementById("newAuthorOption").style.display = "none";
+                document.getElementById("create-author-new").style.display = "inline";
+                editCheck = true;
+            } else if(editCheck){
+                disableEditing()
+            }
+        });
+
+        function disableEditing() {
+            document.getElementById("newAuthorOption").style.display = "inline";
+            document.getElementById("create-author-new").style.display = "none";
+            editCheck = false;
+            authSelector.selectedIndex = 0; 
+        }
+    </script>
+<%- include("partials/footer.ejs") %>
