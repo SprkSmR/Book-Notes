@@ -20,7 +20,7 @@
                 <option id="newAuthorOption" value="new">Add an author (+)</option>
             </select><br/>
             <div id="create-author-new" style="display:none;">
-                <form action="/author" action enctype="application/x-www-form-urlencoded" method="post">
+                <form id="authorForm" enctype="application/x-www-form-urlencoded">
                     <label for="authorName">Author name: </label><br/>
                     <input type="text" id="authorName" name="authorName" placeholder="Write your author name here" required><br/>
                     <label for="authorLastName">Author last name: </label><br/>
@@ -66,12 +66,36 @@
     <script>
         var editCheck = false;
         const authSelector = document.getElementById("bookAuthor");
+        const authorForm = document.getElementById("authorForm");
         authSelector.addEventListener("change", function(){
             if (authSelector.value == "new") {
                 document.getElementById("newAuthorOption").style.display = "none";
                 document.getElementById("create-author-new").style.display = "inline";
                 editCheck = true;
             } else if(editCheck){
+                disableEditing()
+            }
+            disableAlarm();
+        });
+
+        authorForm.addEventListener("submit", async(e) => {
+            e.preventDefault();
+            const form = e.target;
+            const data = new FormData(form);
+
+            const res = await fetch("/author", {
+                method: "POST",
+                body: new URLSearchParams(new FormData(form))
+            });
+
+            const result = await res.json();
+
+            disableAlarm();
+
+            if (result.type === "error") {
+                authorForm.insertAdjacentHTML("afterend", `<p id="author-error">${result.error}</p>`);
+            } else if (result.type === "success") {
+                authSelector.insertAdjacentHTML("afterbegin", `<option value="${result.data.id}" selected>${result.data.name}</option>`);
                 disableEditing()
             }
         });
@@ -82,5 +106,13 @@
             editCheck = false;
             authSelector.selectedIndex = 0; 
         }
+
+        function disableAlarm() {
+            const activeError = document.getElementById("author-error");
+            if (activeError) {
+                activeError.remove();
+            }
+        }
+        
     </script>
 <%- include("partials/footer.ejs") %>

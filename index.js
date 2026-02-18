@@ -53,7 +53,8 @@ WHERE isbn = $2;`;
 
 const POST_AUTHOR_QUERY =
 `INSERT INTO author (name, last_name)
-VALUES ($1, $2);`;
+VALUES ($1, $2)
+RETURNING id, (name || ' ' || last_name) as name;`;
 
 const POST_BOOK_QUERY = 
 `INSERT INTO book (isbn, title, release, pages, author_id)
@@ -179,6 +180,21 @@ app.post("/book", async (req, res) => {
             ${error}`;
         }
         res.render("error.ejs", {error: state.currentError, auth: state.authCheck});
+    }
+});
+
+app.post("/author", async (req, res) => {
+    const authorData = req.body;
+    try {
+        const result = await pool.query(POST_AUTHOR_QUERY, [authorData.authorName, authorData.authorLastName]);
+        res.send({type: "success", data: result.rows[0]});
+    } catch (error) {
+        if (!state.currentError) {
+            state.currentError = 
+            `Unable to create author! detail: 
+            ${error}`;
+        }
+        res.send({type: "error", error: state.currentError});
     }
 });
 
